@@ -19,7 +19,7 @@ modmenu = true
 fabric = "~26.3"
 
 [packaging]
-licence_file = "LICENSE"
+licence_file = "LICENSE.md"
 licence_entry = "LICENSE_mineprevention"
 
 [publishing]
