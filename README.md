@@ -34,7 +34,9 @@ To further discuss or get notifications of new updates, check out my [Discord](h
 
 ## Shared rendering and UI
 
-This mod requires a separate BVengo ModCore JAR for its game version and loader.
+This mod requires BVengo ModCore 0.1.x, installed separately. Use the combined
+ModCore JAR for your Minecraft version. The 26.1 JAR also covers 26.1.1 and
+26.1.2. Separate JARs cover 26.2 and 26.3.
 Build ModCore first, then build this mod with:
 
 ```sh
