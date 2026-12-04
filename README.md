@@ -21,9 +21,9 @@ The config file for this mod is located in the `config` folder of your Minecraft
 
 ## Building
 
-Requires Java 25. ModKit 0.1.0 is not published yet. With an explicit local ModKit
-checkout at revision `48d7384aa93b8e177bc014e3ccd504e96cd64736`, run
-`./gradlew -Pmodkit.includeBuild=/path/to/bvengo-modkit buildAll`.
+Requires Java 25. ModKit 0.1.0 is not published yet. Use the ModKit and ModCore
+source revisions pinned in `.github/workflows/build.yml`, build ModCore first,
+then run the command in the shared rendering and UI section below.
 The binary and sources JARs are collected in `build/libs`.
 
 ## Contributing
