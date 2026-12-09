@@ -134,8 +134,16 @@ public class ConfigsScreen extends Screen {
 	}
 
 	@Override
-	public void extractRenderState(final GuiGraphicsExtractor graphics, int mouseX, int mouseY, final float a) {
-		super.extractRenderState(graphics, mouseX, mouseY, a);
+	//? if >=26.4 {
+	public void extractRenderState(final GuiGraphicsExtractor graphics) {
+	//?} else {
+	/*public void extractRenderState(final GuiGraphicsExtractor graphics, int mouseX, int mouseY, final float a) {
+	*///?}
+		//? if >=26.4 {
+		super.extractRenderState(graphics);
+		//?} else {
+		/*super.extractRenderState(graphics, mouseX, mouseY, a);
+		*///?}
 
 		graphics.verticalLine(width / 2, searchField.getBottom() + VERTICAL_PADDING, height - VERTICAL_PADDING, CommonColors.LIGHT_GRAY);
 	}
