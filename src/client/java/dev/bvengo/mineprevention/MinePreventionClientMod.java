@@ -24,7 +24,11 @@ public class MinePreventionClientMod implements ClientModInitializer {
 		// Keybinding to open the config screen
 		openConfigScreen = KeyMappingHelper.registerKeyMapping(new KeyMapping(
 				MOD_ID + ".key.open_settings",
+				//? if >=26.3 {
 				InputConstants.Type.KEYBOARD,
+				//?} else {
+				/*InputConstants.Type.KEYSYM,
+				*///?}
 				InputConstants.KEY_M,
 				CATEGORY
 		));
@@ -32,9 +36,15 @@ public class MinePreventionClientMod implements ClientModInitializer {
 		// Open the config screen when the key is pressed
 		ClientTickEvents.END_CLIENT_TICK.register(client -> {
 			while (openConfigScreen.consumeClick()) {
+				//? if >=26.2 {
 				if (client.gui.screen() == null) {
 					client.gui.setScreen(new ConfigsScreen());
 				}
+				//?} else {
+				/*if (client.screen == null) {
+					client.setScreen(new ConfigsScreen());
+				}
+				*///?}
 			}
 		});
 
