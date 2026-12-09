@@ -60,7 +60,11 @@ public class ConfigsScreen extends Screen {
 
 	private void initTitle() {
 		titleWidget = new CenteredTextWidget(0, TEXT_HEIGHT, width, TEXT_HEIGHT, this.getTitle(), font);
-		this.addRenderableOnly(titleWidget);
+		//? if >=26.4 {
+		this.addRenderableWidget(titleWidget);
+		//?} else {
+		/*this.addRenderableOnly(titleWidget);
+		*///?}
 	}
 
 	private void initSearchField() {
