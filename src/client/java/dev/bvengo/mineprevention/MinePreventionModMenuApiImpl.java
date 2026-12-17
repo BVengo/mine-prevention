@@ -1,5 +1,6 @@
 package dev.bvengo.mineprevention;
 
+//? if fabric {
 import dev.bvengo.mineprevention.ui.ConfigsScreen;
 import com.terraformersmc.modmenu.api.ConfigScreenFactory;
 import com.terraformersmc.modmenu.api.ModMenuApi;
@@ -17,3 +18,4 @@ public class MinePreventionModMenuApiImpl implements ModMenuApi {
 		};
 	}
 }
+//?}

@@ -1,6 +1,6 @@
 package dev.bvengo.mineprevention.ui;
 
-import dev.bvengo.modcore.client.ui.ScrollableGridPanel;
+import dev.bvengo.mineprevention.client.ui.ScrollableGridPanel;
 import net.minecraft.client.Minecraft;
 import net.minecraft.network.chat.Component;
 

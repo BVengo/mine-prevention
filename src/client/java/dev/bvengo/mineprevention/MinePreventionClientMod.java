@@ -3,53 +3,55 @@ package dev.bvengo.mineprevention;
 import com.mojang.blaze3d.platform.InputConstants;
 import dev.bvengo.mineprevention.config.Configs;
 import dev.bvengo.mineprevention.ui.ConfigsScreen;
-import net.fabricmc.api.ClientModInitializer;
-import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
-import net.fabricmc.fabric.api.client.keymapping.v1.KeyMappingHelper;
 import net.minecraft.client.KeyMapping;
-import net.minecraft.resources.Identifier;
+import net.minecraft.client.Minecraft;
 
+/** Client configuration and input behaviour shared by both loaders. */
+public final class MinePreventionClientMod {
+    public static final Configs CONFIGS = Configs.load();
 
-import static com.mojang.text2speech.Narrator.LOGGER;
-import static dev.bvengo.mineprevention.MinePreventionMod.MOD_ID;
+    private static KeyMapping openConfigScreen;
 
-public class MinePreventionClientMod implements ClientModInitializer {
-	public final static Configs CONFIGS = Configs.load();
+    private MinePreventionClientMod() {
+    }
 
-	private static KeyMapping openConfigScreen;
-	private static final KeyMapping.Category CATEGORY = KeyMapping.Category.register(Identifier.fromNamespaceAndPath(MOD_ID, "category"));
+    /** Creates the key mapping after the loader has registered its category. */
+    public static KeyMapping createKeyMapping(KeyMapping.Category category) {
+        openConfigScreen = new KeyMapping(
+                MinePreventionMod.MOD_ID + ".key.open_settings",
+                //? if >=26.3 {
+                InputConstants.Type.KEYBOARD,
+                //?} else {
+                /*InputConstants.Type.KEYSYM,
+                *///?}
+                InputConstants.KEY_M,
+                category);
 
-	@Override
-	public void onInitializeClient() {
-		// Keybinding to open the config screen
-		openConfigScreen = KeyMappingHelper.registerKeyMapping(new KeyMapping(
-				MOD_ID + ".key.open_settings",
-				//? if >=26.3 {
-				InputConstants.Type.KEYBOARD,
-				//?} else {
-				/*InputConstants.Type.KEYSYM,
-				*///?}
-				InputConstants.KEY_M,
-				CATEGORY
-		));
+        return openConfigScreen;
+    }
 
-		// Open the config screen when the key is pressed
-		ClientTickEvents.END_CLIENT_TICK.register(client -> {
-			while (openConfigScreen.consumeClick()) {
-				//? if >=26.2 {
-				if (client.gui.screen() == null) {
-					client.gui.setScreen(new ConfigsScreen());
-				}
-				//?} else {
-				/*if (client.screen == null) {
-					client.setScreen(new ConfigsScreen());
-				}
-				*///?}
-			}
-		});
+    /** Refreshes the configured block rules once the client is ready. */
+    public static void initialise() {
+        CONFIGS.update();
+        MinePreventionMod.LOGGER.info("Initialised the '{}' client!", MinePreventionMod.MOD_ID);
+    }
 
-		CONFIGS.update();
+    /** Consumes each key press once, opening the editor only when no screen is open. */
+    public static void onEndTick(Minecraft client) {
+        if (openConfigScreen == null) {
+            return;
+        }
 
-		LOGGER.info("Initialised the '{}' mod!", MOD_ID);
-	}
+        while (openConfigScreen.consumeClick()) {
+            //? if >=26.2 {
+            if (client.gui.screen() == null) {
+                client.gui.setScreen(new ConfigsScreen());
+            }
+            //?} else {
+            /*if (client.screen == null) {
+                client.setScreen(new ConfigsScreen());
+            }
+            *///?}
+        }
+    }
 }
