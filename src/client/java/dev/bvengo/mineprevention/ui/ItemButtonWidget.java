@@ -1,6 +1,6 @@
 package dev.bvengo.mineprevention.ui;
 
-import dev.bvengo.mineprevention.client.ui.ItemIconButton;
+import dev.bvengo.modcore.client.ui.ItemIconButton;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.input.InputWithModifiers;
 import net.minecraft.core.registries.BuiltInRegistries;

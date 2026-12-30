@@ -1,10 +1,9 @@
 package dev.bvengo.mineprevention.ui;
 
 import dev.bvengo.mineprevention.MinePreventionClientMod;
-import dev.bvengo.mineprevention.client.ui.CenteredTextWidget;
+import dev.bvengo.modcore.client.ui.CenteredTextWidget;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.components.EditBox;
-import net.minecraft.client.gui.components.StringWidget;
 import net.minecraft.client.gui.components.events.GuiEventListener;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.input.MouseButtonEvent;
@@ -31,7 +30,7 @@ public class ConfigsScreen extends Screen {
 	TriggerButtonWidget allowAllButton;
 	TriggerButtonWidget denyAllButton;
 
-	StringWidget titleWidget;
+	CenteredTextWidget titleWidget;
 	EditBox searchField;
 
 	static {

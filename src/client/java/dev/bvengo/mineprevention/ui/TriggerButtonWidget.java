@@ -1,8 +1,8 @@
 package dev.bvengo.mineprevention.ui;
 
 import dev.bvengo.mineprevention.MinePreventionMod;
-import dev.bvengo.mineprevention.client.ui.ButtonSprites;
-import dev.bvengo.mineprevention.client.ui.SpriteTriggerButton;
+import dev.bvengo.modcore.client.ui.ButtonSprites;
+import dev.bvengo.modcore.client.ui.SpriteTriggerButton;
 import net.minecraft.client.gui.components.Tooltip;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;

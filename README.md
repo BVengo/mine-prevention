@@ -21,8 +21,13 @@ The config file for this mod is located in the `config` folder of your Minecraft
 
 ## Running
 
-The `standalone` branch includes its rendering and UI helpers. ModCore is not
-required to build or run this branch. ModKit remains the build tooling.
+The `modkit` branch requires a separate [BVengo ModCore](https://modrinth.com/mod/bvengo-modcore)
+0.2.x installation matching the Minecraft version. ModCore owns the shared
+rendering and UI helpers. ModKit remains the build tooling.
+
+The public Modrinth releases currently provide ModCore 0.1.0 through Minecraft
+26.3. ModCore 0.2.0 and its 26.4 build must be published before these builds
+can be installed from public releases.
 
 The 26.4 binary also supports 26.4.1 on Fabric. NeoForge 26.4.1 requires
 an upstream loader release.
@@ -30,7 +35,10 @@ an upstream loader release.
 Requires Java 25 and the ModKit revision pinned in `.github/workflows/build.yml`.
 
 ```sh
-./gradlew -Pmodkit.includeBuild=../bvengo-modkit buildAll
+# Build ModCore first from its main branch.
+(cd ../bvengo-modcore && ./gradlew -Pmodkit.includeBuild=../bvengo-modkit buildAll)
+./gradlew -Pmodkit.includeBuild=../bvengo-modkit \
+  -Pmodcore.artifacts=../bvengo-modcore/build/loader-libs buildAll
 ```
 
 Combined Fabric/NeoForge JARs are in `build/libs`, one per Minecraft baseline.
