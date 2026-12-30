@@ -2,14 +2,20 @@ package dev.bvengo.mineprevention.config;
 
 import com.google.gson.*;
 import dev.bvengo.mineprevention.MinePreventionMod;
-import net.fabricmc.loader.api.FabricLoader;
+import java.nio.file.Path;
+import java.util.Objects;
 
 import java.io.*;
 
 public class ConfigParser {
-	private static final File file = new File(FabricLoader.getInstance().getConfigDir().toFile(),
-			MinePreventionMod.MOD_ID + ".json");
+	private static File file;
 	private static final Gson gson = new GsonBuilder().setPrettyPrinting().create();
+
+
+	/** Sets the loader-provided config directory before configuration is loaded. */
+	public static void setConfigDirectory(Path directory) {
+		file = Objects.requireNonNull(directory, "directory").resolve(MinePreventionMod.MOD_ID + ".json").toFile();
+	}
 
 
 	/**

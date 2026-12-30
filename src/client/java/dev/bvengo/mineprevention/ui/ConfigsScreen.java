@@ -1,9 +1,9 @@
 package dev.bvengo.mineprevention.ui;
 
 import dev.bvengo.mineprevention.MinePreventionClientMod;
+import dev.bvengo.modcore.client.ui.CenteredTextWidget;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.components.EditBox;
-import net.minecraft.client.gui.components.StringWidget;
 import net.minecraft.client.gui.components.events.GuiEventListener;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.input.MouseButtonEvent;
@@ -30,7 +30,7 @@ public class ConfigsScreen extends Screen {
 	TriggerButtonWidget allowAllButton;
 	TriggerButtonWidget denyAllButton;
 
-	StringWidget titleWidget;
+	CenteredTextWidget titleWidget;
 	EditBox searchField;
 
 	static {
@@ -59,7 +59,11 @@ public class ConfigsScreen extends Screen {
 
 	private void initTitle() {
 		titleWidget = new CenteredTextWidget(0, TEXT_HEIGHT, width, TEXT_HEIGHT, this.getTitle(), font);
-		this.addRenderableOnly(titleWidget);
+		//? if >=26.4 {
+		this.addRenderableWidget(titleWidget);
+		//?} else {
+		/*this.addRenderableOnly(titleWidget);
+		*///?}
 	}
 
 	private void initSearchField() {
@@ -133,8 +137,16 @@ public class ConfigsScreen extends Screen {
 	}
 
 	@Override
-	public void extractRenderState(final GuiGraphicsExtractor graphics, int mouseX, int mouseY, final float a) {
-		super.extractRenderState(graphics, mouseX, mouseY, a);
+	//? if >=26.4 {
+	public void extractRenderState(final GuiGraphicsExtractor graphics) {
+	//?} else {
+	/*public void extractRenderState(final GuiGraphicsExtractor graphics, int mouseX, int mouseY, final float a) {
+	*///?}
+		//? if >=26.4 {
+		super.extractRenderState(graphics);
+		//?} else {
+		/*super.extractRenderState(graphics, mouseX, mouseY, a);
+		*///?}
 
 		graphics.verticalLine(width / 2, searchField.getBottom() + VERTICAL_PADDING, height - VERTICAL_PADDING, CommonColors.LIGHT_GRAY);
 	}
